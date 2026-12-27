@@ -49,4 +49,4 @@ https://bookworm1000-cyber.github.io/corridor/
 
 ビルドは不要です。`index.html` をブラウザで開くと遊べます。ラビリンスだけは、`python -m http.server` などで配信して開いてください。
 
-ラビリンスの3D表示には [three.js](https://threejs.org/)（MITライセンス）を使っています。
+ラビリンスの3D表示には [three.js](https://threejs.org/)（MITライセンス）を使っています。効果音は、OpenGameArtの[100 CC0 metal and wood SFX](https://opengameart.org/content/100-cc0-metal-and-wood-sfx)と、Kenneyの[カード](https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips)・[ボタン](https://opengameart.org/content/interface-sounds)・[ジングル](https://opengameart.org/content/85-short-music-jingles)の素材（いずれもCC0）です。

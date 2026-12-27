@@ -113,19 +113,12 @@ function draw() {
   const over = s.win !== -1;
   for (const [id, i] of [['sa', 0], ['sb', 1]]) { $(id).querySelector('.n').textContent = s.stock[i]; $(id).style.opacity = over ? (s.win === i ? 1 : 0.4) : s.side === i ? 1 : 0.4; $(id).setAttribute('aria-label', '残りの壁 ' + s.stock[i] + '枚'); }
   $('board').style.cursor = at && !at.no ? 'pointer' : 'default';
-  const n = s.deck.length, pile = $('pile'), edge = [...Array(n).keys()].map((i) => '0 ' + ((i + 1) * 1.2).toFixed(1) + 'px 0 ' + (i % 2 ? '#3b2415' : '#e9dcc6'));
-  pile.classList.toggle('no', !canDraw()); pile.setAttribute('aria-disabled', !canDraw()); pile.setAttribute('aria-label', '山札。' + drawNote()); pile.style.visibility = n ? '' : 'hidden';
-  pile.style.setProperty('--n', n); pile.style.boxShadow = [...edge, '0 ' + (n * 1.2 + 4).toFixed(1) + 'px 7px #46280050'].join();
+  const n = s.deck.length, pile = $('pile'), edge = [...Array(n).keys()].map((i) => '0 ' + ((i + 1) * 0.8).toFixed(1) + 'px 0 ' + (i % 2 ? '#3b2415' : '#e9dcc6'));
+  pile.classList.toggle('no', !canDraw()); pile.setAttribute('aria-disabled', !canDraw()); pile.setAttribute('aria-label', '山札 残り' + n + '枚'); pile.style.visibility = n ? '' : 'hidden'; $('left').textContent = n + '枚';
+  pile.style.setProperty('--n', n); pile.style.boxShadow = [...edge, '0 ' + (n * 0.8 + 4).toFixed(1) + 'px 7px #46280050'].join();
   $('end').hidden = !over; if (over) say(s.win === 2 ? '引き分け' : s.win ? '青の勝ち' : '赤の勝ち');
 }
 const canDraw = () => mine() && all.some((a) => a.k === 2);
-function drawNote() {
-  const left = '残り' + s.deck.length + '枚';
-  if (s.win !== -1 || canDraw()) return '1枚引く。' + left;
-  if (s.hands[0].length >= 5) return '手札が5枚あるので引けない。' + left;
-  if (s.didDraw[0]) return '2回続けては引けない。' + left;
-  return '青の番。' + left;
-}
 const say = (t) => { $('msg').textContent = t || ''; };
 function face(k, tag = 'div') {
   const b = document.createElement(tag); b.className = 'card'; b.style.setProperty('--q', TINT[k][0]); b.style.setProperty('--k', TINT[k][1]);
@@ -148,6 +141,9 @@ function idle() { if (s.win === -1) act ? tell(act) : say(''); }
 
 function commit(a) {
   const i = s.side; RIM.play(s, a); if (a.k === 1) s.walls[s.walls.length - 1].own = i; if (CARD[a.k]) used = [a.k, i]; turn();
+  if (!window.se) return;
+  if (a.k !== 9) se(['move', 'wall', 'draw'][a.k] || 'use', a.k === 1 ? 0.15 : 0);
+  if (s.win === 0 || s.win === 1) se(s.win ? 'lose' : 'win', 0.3);
 }
 function turn() {
   clearTimeout(timer); act = 0; at = null; tap = false; all = RIM.legal(s); say(''); hands(); draw();
@@ -169,9 +165,7 @@ B.addEventListener('click', (e) => {
   if (touch && [1, 3, 4, 7, 8].includes(a.k) && !(tap && same(a, at))) { at = a; tap = true; say('もう一度押すと決まる'); draw(); return; }
   commit(a);
 });
-$('pile').addEventListener('click', () => { if (s.win !== -1) return; if (canDraw()) commit(all.find((k) => k.k === 2)); else say(drawNote()); });
-$('pile').addEventListener('pointerenter', (e) => { if (e.pointerType !== 'touch' && s.win === -1) say(drawNote()); });
-$('pile').addEventListener('pointerleave', idle);
+$('pile').addEventListener('click', () => { if (canDraw()) commit(all.find((k) => k.k === 2)); else if (mine()) say(s.hands[0].length >= 5 ? '手札は5枚まで' : '続けて引けない'); });
 $('reset').addEventListener('click', fresh); $('more').addEventListener('click', fresh);
 addEventListener('keydown', (e) => { if (e.key === 'Escape' && act) { act = 0; at = null; hands(); idle(); draw(); } });
 
@@ -183,10 +177,6 @@ function fit() {
 const R = $('rule');
 $('help').addEventListener('click', () => R.showModal());
 R.addEventListener('click', (e) => { if (e.target === R) R.close(); });
-const LONG = {
-  3: '好きな辺に1列か1行を足します。上下に足すと、その側のゴールも動きます。', 4: '空いているマスを1つ、最後まで通れなくします。', 5: '縦か横へ、まっすぐ2マスまで進みます。駒や壁は越えられません。',
-  6: '手元の壁を1枚払い、隣の壁を越えます。ゴールには入れません。', 7: '盤の壁を1枚取り除きます。手元には戻りません。', 8: '盤の壁を1枚、その場で90度回します。', 10: '相手を手前へまっすぐ、2マスまで押し戻します。',
-};
-$('cards').append(...Object.keys(CARD).map((k, i) => { const li = document.createElement('li'), d = document.createElement('div'); d.innerHTML = '<b>' + CARD[k][0] + '</b><small>' + RIM.rule.counts[k - 3] + '枚</small><br>' + LONG[k]; li.append(face(+k), d); return li; }));
+$('cards').append(...Object.keys(CARD).map((k, i) => { const li = document.createElement('li'), d = document.createElement('div'); d.innerHTML = '<b>' + CARD[k][0] + '</b><small>' + RIM.rule.counts[k - 3] + '枚</small><br>' + CARD[k][1]; li.append(face(+k), d); return li; }));
 addEventListener('resize', fit); fit(); fresh();
 addEventListener('load', () => Object.keys(GEO.board).forEach((n) => { new Image().src = 'img/b' + n + '.webp?v=82170227'; }));

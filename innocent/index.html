@@ -8,7 +8,7 @@
 <title>コリドール イノセント</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23e8c592'/%3E%3Crect x='6' y='13' width='20' height='6' rx='1' fill='%23c4121f'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@700&amp;display=swap">
-<link rel="stylesheet" href="style.css?v=f92cb4c8">
+<link rel="stylesheet" href="style.css?v=37dea718">
 </head>
 <body>
 <main id="stage">
@@ -26,20 +26,18 @@
 <dialog id="rule" aria-labelledby="rt">
 <h2 id="rt">ルール</h2>
 <div class="tx" tabindex="0">
-<p>先に向こう側の列へ着いた方の勝ちです。あなたは赤で、先に動きます。</p>
-<p>自分の番には、駒を動かすか、壁を1枚置きます。相手の壁は、ぶつかるまで見えません。</p>
+<p>あなたは赤です。先に向こう側へ着けば勝ちです。自分の番に、1マス進むか、壁を1枚置きます。</p>
 <h3>駒</h3>
-<p>縦か横へ1マス進みます。赤い点のマスを押すと動きます。相手が隣にいるときは飛び越せます。</p>
-<p>見えない壁にぶつかると、その壁が見えるようになります。駒は進めず、番が終わります。</p>
+<p>赤い点を押すと進みます。隣の相手は飛び越せます。</p>
 <h3>壁</h3>
-<p>1人10枚で、2マス分をふさぎます。溝にカーソルを合わせ、押すと決まります。スマホでは、同じ所を2回押すと決まります。</p>
-<p>見えない壁と重なると、はじかれます。見えない壁と合わせてどちらかの道が完全にふさがるときも、置けません。どちらも壁は減りませんが、番は終わります。</p>
-<h3>壁の見え方</h3>
-<p>自分の壁は、相手にまだ見つかっていなければ半透明です。相手がぶつかると、普通の壁になります。</p>
-<p>相手の壁は、自分がぶつかると普通の壁になります。勝負がつくと、残りの壁もすべて見えます。</p>
+<p>1人10枚。溝を押すと置けます。スマホは2回押します。</p>
+<h3>見えない壁</h3>
+<p>相手の壁は、ぶつかるまで見えません。ぶつかったり、置けずにはじかれたりすると、番が終わります。</p>
+<p>半透明の壁は、まだ相手に見つかっていない自分の壁です。</p>
 </div>
 <form method="dialog"><button>閉じる</button></form>
 </dialog>
-<script src="game.js?v=e87994fc"></script>
+<script src="../se.js?v=3a1f5e55"></script>
+<script src="game.js?v=6337696f"></script>
 </body>
 </html>

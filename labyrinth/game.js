@@ -105,14 +105,15 @@ function paint() {
 }
 
 // ---- 進行 ----
-function finish() { over = true; pick = null; big(false); watch(); paint(); ask(G.win ? '青の勝ち' : '赤の勝ち'); $('#msg').classList.add('off'); }
+function finish() { over = true; window.se?.(G.win ? 'lose' : 'win'); pick = null; big(false); watch(); paint(); ask(G.win ? '青の勝ち' : '赤の勝ち'); $('#msg').classList.add('off'); }
+const sound = (r) => window.se?.(r.hit ? 'hit' : r.wall ? 'wall' : 'move');
 async function after(r) {
-  const id = round; busy = true; pick = null; watch(); paint();
+  const id = round; busy = true; pick = null; watch(); paint(); sound(r);
   if (r.hit) say(r.hit === 'clash' ? (KEEP ? '見えない壁に当たって、はじかれた' : 'もう壁があって、はじかれた') : '道を完全にふさぐので、はじかれた');
   if (G.win >= 0) { await wait(450); if (id === round) finish(); return; }
   await wait(r.hit ? 1500 : 750); if (id !== round) return;
   G.aim(1, level); const a = G.think(1, blocked, level), b = a.w ? G.wall(a.w) : G.move(a.q); if (b.hit === 'block') blocked.add(keyOf(b.w));
-  watch(); busy = false; paint(); say(b.hit ? '青の壁がはじかれた' : b.wall ? '青が壁を置いた' : '青が動いた', 1800);
+  watch(); busy = false; paint(); sound(b); say(b.hit ? '青の壁がはじかれた' : b.wall ? '青が壁を置いた' : '青が動いた', 1800);
   if (G.win >= 0) { busy = true; paint(); await wait(600); if (id === round) finish(); }
 }
 let blocked = new Set();
@@ -130,7 +131,7 @@ function start() {
 }
 const face = (n) => {
   if (over) { G.dir[0] = (G.dir[0] + n + 4) % 4; } else if (!mine()) return; else if (!G.face(n)) { say('向きを変えられるのは、1番に1回だけ'); return; }
-  aim += n * Math.PI / 2; watch(); paint();
+  aim += n * Math.PI / 2; watch(); paint(); window.se?.('turn');
 };
 
 // ---- 操作 ----
