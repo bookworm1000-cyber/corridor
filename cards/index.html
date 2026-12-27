@@ -8,7 +8,7 @@
 <title>コリドール カード版</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23e8c592'/%3E%3Crect x='6' y='13' width='20' height='6' rx='1' fill='%23c4121f'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@700&amp;display=swap">
-<link rel="stylesheet" href="style.css?v=e7b5ff60">
+<link rel="stylesheet" href="style.css?v=09675e56">
 </head>
 <body>
 <main id="stage">
@@ -19,7 +19,7 @@
 <a id="home" class="ic" href="../" aria-label="メニューに戻る" title="メニューに戻る"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11.5L12 4l8.5 7.5"/><path d="M6 10v9.5h12V10"/></svg></a>
 <button type="button" id="help" class="ic" aria-label="ルール" title="ルール"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 8.5a4.5 4.5 0 1 1 6.6 4c-1.4.8-2.1 1.5-2.1 3"/><path d="M12 20v.01"/></svg></button>
 <div id="cpu" class="hand" aria-label="青の手札"></div>
-<div id="mid"><button type="button" id="pile" aria-label="山札から1枚引く"><span></span></button><div id="used" aria-label="最後に使われたカード"></div></div>
+<div id="mid"><button type="button" id="pile"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#ffb400" d="M4.5 4.5h6.7v6.7H4.5z"/><path fill="#ec1c24" d="M12.8 4.5h6.7v6.7h-6.7z"/><path fill="#1a86f0" d="M4.5 12.8h6.7v6.7H4.5z"/><path fill="#1fae4b" d="M12.8 12.8h6.7v6.7h-6.7z"/></svg></span></button><div id="used" aria-label="最後に使われたカード"></div></div>
 <div id="info"><div id="msg" aria-live="polite"></div><div id="end" hidden><button type="button" id="more">もう一度</button><a href="../">メニュー</a></div></div>
 <div id="me" class="hand" aria-label="赤の手札"></div>
 </main>
@@ -34,13 +34,13 @@
 <p>1人10枚で、2マス分をふさぎます。溝にカーソルを合わせると壁が出て、押すと置けます。スマホでは、同じ所を2回押すと置けます。</p>
 <p>壁どうしは重ねられません。どちらかの道を完全にふさぐ壁も置けません。</p>
 <h3>カード</h3>
-<p>はじめに2枚ずつ配ります。手札は5枚までで、お互いに見えています。2回続けては引けません。</p>
+<p>はじめに2枚ずつ配ります。手札は5枚までで、お互いに見えています。自分の番に2回続けては引けません。山札の厚みが、残りの枚数です。</p>
 <p>カードを押して選び、盤の上で使う場所を押します。もう一度カードを押すと、選ぶのをやめます。</p>
 <ul id="cards"></ul>
 <p>2人合わせて160手で決まらなければ、引き分けです。</p>
 </div>
 <form method="dialog"><button>閉じる</button></form>
 </dialog>
-<script src="geo.js?v=5d495a95"></script><script src="engine.js?v=3549b2a7"></script><script src="game.js?v=2b490034"></script>
+<script src="geo.js?v=5d495a95"></script><script src="engine.js?v=3549b2a7"></script><script src="game.js?v=3454c355"></script>
 </body>
 </html>

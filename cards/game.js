@@ -113,8 +113,18 @@ function draw() {
   const over = s.win !== -1;
   for (const [id, i] of [['sa', 0], ['sb', 1]]) { $(id).querySelector('.n').textContent = s.stock[i]; $(id).style.opacity = over ? (s.win === i ? 1 : 0.4) : s.side === i ? 1 : 0.4; $(id).setAttribute('aria-label', '残りの壁 ' + s.stock[i] + '枚'); }
   $('board').style.cursor = at && !at.no ? 'pointer' : 'default';
-  $('pile').disabled = !mine() || !all.some((a) => a.k === 2); $('pile').firstChild.textContent = s.deck.length; $('pile').style.visibility = s.deck.length ? '' : 'hidden';
+  const n = s.deck.length, pile = $('pile'), edge = [...Array(n).keys()].map((i) => '0 ' + ((i + 1) * 1.2).toFixed(1) + 'px 0 ' + (i % 2 ? '#3b2415' : '#e9dcc6'));
+  pile.classList.toggle('no', !canDraw()); pile.setAttribute('aria-disabled', !canDraw()); pile.setAttribute('aria-label', '山札。' + drawNote()); pile.style.visibility = n ? '' : 'hidden';
+  pile.style.setProperty('--n', n); pile.style.boxShadow = [...edge, '0 ' + (n * 1.2 + 4).toFixed(1) + 'px 7px #46280050'].join();
   $('end').hidden = !over; if (over) say(s.win === 2 ? '引き分け' : s.win ? '青の勝ち' : '赤の勝ち');
+}
+const canDraw = () => mine() && all.some((a) => a.k === 2);
+function drawNote() {
+  const left = '残り' + s.deck.length + '枚';
+  if (s.win !== -1 || canDraw()) return '1枚引く。' + left;
+  if (s.hands[0].length >= 5) return '手札が5枚あるので引けない。' + left;
+  if (s.didDraw[0]) return '2回続けては引けない。' + left;
+  return '青の番。' + left;
 }
 const say = (t) => { $('msg').textContent = t || ''; };
 function face(k, tag = 'div') {
@@ -159,7 +169,9 @@ B.addEventListener('click', (e) => {
   if (touch && [1, 3, 4, 7, 8].includes(a.k) && !(tap && same(a, at))) { at = a; tap = true; say('もう一度押すと決まる'); draw(); return; }
   commit(a);
 });
-$('pile').addEventListener('click', () => { const a = mine() && all.find((k) => k.k === 2); if (a) commit(a); });
+$('pile').addEventListener('click', () => { if (s.win !== -1) return; if (canDraw()) commit(all.find((k) => k.k === 2)); else say(drawNote()); });
+$('pile').addEventListener('pointerenter', (e) => { if (e.pointerType !== 'touch' && s.win === -1) say(drawNote()); });
+$('pile').addEventListener('pointerleave', idle);
 $('reset').addEventListener('click', fresh); $('more').addEventListener('click', fresh);
 addEventListener('keydown', (e) => { if (e.key === 'Escape' && act) { act = 0; at = null; hands(); idle(); draw(); } });
 
