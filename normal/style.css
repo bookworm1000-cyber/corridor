@@ -1,0 +1,45 @@
+@keyframes drop{from{transform:translateY(-16px);opacity:.55}70%{transform:translateY(1px)}to{transform:none}}
+.drop{animation:drop .3s cubic-bezier(.3,.7,.3,1)}
+.pawn{transition:left .3s cubic-bezier(.3,.7,.2,1),top .3s cubic-bezier(.3,.7,.2,1)}
+.again{border-radius:50%}.again:hover{background:rgba(43,29,18,.08)!important}
+button:focus-visible{outline:3px solid #2b1d12;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.drop{animation:none}.pawn{transition:none}}
+.board:focus-visible{outline:3px solid #2b1d12;outline-offset:-6px}
+html,body{margin:0;height:100%;overflow:hidden;background:#f7f1e6}
+body{position:fixed;inset:0}
+.n{margin-top:-3px}
+#stage{position:absolute;left:0;top:0;width:390px;transform-origin:0 0;color:#2b1d12;font-family:'Zen Kaku Gothic New',sans-serif;font-weight:700}
+.board{position:absolute;left:var(--x);top:var(--y);width:390px;height:844px;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;outline:none}
+.board:focus-visible img{outline:3px solid #2b1d12;outline-offset:-6px}
+.board img,.board div{position:absolute;pointer-events:none}
+.board img{left:0;top:0}
+#dots div{border-radius:50%;background:#d3141c;z-index:3}
+#walls div,#stocks div,#ghost div{background-image:url(img/walls.webp?v=3cb3af1d);background-size:780px 378px}
+#pawns div{background-image:url(img/pawns.webp?v=15923f76);background-size:780px 426px}
+.side{position:absolute;left:24px;display:flex;align-items:center;gap:16px;pointer-events:none;transition:opacity .25s}
+#sb{top:32px}#sa{bottom:36px}
+.side b{font-size:32px;line-height:1.15}
+.left{display:flex;align-items:center;gap:8px;font-size:24px;line-height:1}
+.left i{width:6px;height:24px;border-radius:2px;background:currentColor}
+button{border:0;font:inherit;color:inherit;cursor:pointer}
+#reset{position:absolute;right:12px;top:26px;width:48px;height:48px;padding:12px;background:transparent}
+#info{position:absolute;right:24px;bottom:36px;display:flex;flex-direction:column;align-items:flex-end;gap:10px;font-size:16px;pointer-events:none}
+#more{pointer-events:auto;min-height:52px;padding:0 22px;border-radius:14px;background:#c4121f;color:#fff;font-size:17px}
+/* 盤は画像の中の高さ275〜592にある */
+.wide .side{left:auto;right:calc(100% - var(--x) - 2px);gap:9px}
+.wide #sb{top:calc(var(--y) + 276px);right:calc(100% - var(--x) - 38px)}.wide #sa{top:calc(var(--y) + 566px);bottom:auto}
+.wide .side b{font-size:20px}.wide .left{font-size:15px;gap:5px}.wide .left i{width:4px;height:15px}.wide .n{margin-top:-2px}
+.wide #reset{left:calc(var(--x) + 350px);right:auto;top:calc(var(--y) + 272px);width:32px;height:32px;padding:7px}.wide #reset svg{display:block;width:18px;height:18px}
+.wide #info{left:calc(var(--x) + 394px);right:auto;bottom:auto;top:calc(var(--y) + 592px);transform:translateY(-100%);align-items:flex-start;gap:7px;font-size:12px;white-space:nowrap}
+.wide #more{min-height:30px;padding:0 13px;border-radius:8px;font-size:12px}
+.ic{position:absolute;box-sizing:border-box;color:inherit;background:transparent}.ic svg{display:block;width:100%;height:100%}
+#end{pointer-events:auto;display:flex;align-items:center;gap:14px}#end a{color:inherit;text-underline-offset:3px}
+a:focus-visible{outline:3px solid #2b1d12;outline-offset:2px}
+dialog{box-sizing:border-box;width:min(440px,calc(100vw - 32px));max-height:calc(100dvh - 32px);padding:22px 0 0;border:0;border-radius:16px;background:#fffdf8;color:#2b1d12;font:700 15px/1.7 'Zen Kaku Gothic New',sans-serif;overflow:hidden}
+dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:#2b1d1280}
+dialog h2{margin:0 24px 10px;font-size:22px;line-height:1.3}dialog h3{margin:18px 0 2px;font-size:17px;line-height:1.4}dialog p{margin:0 0 6px}
+.tx{overflow:auto;padding:0 24px 8px;outline:none}dialog form{padding:12px 24px 18px}
+dialog form button{width:100%;min-height:46px;border-radius:12px;background:#c4121f;color:#fff}
+#home{right:60px;top:26px;width:48px;height:48px;padding:12px}#help{right:108px;top:26px;width:48px;height:48px;padding:12px}
+.wide #home,.wide #help{right:auto;top:calc(var(--y) + 272px);width:32px;height:32px;padding:7px}.wide #home{left:calc(var(--x) + 384px)}.wide #help{left:calc(var(--x) + 418px)}
+[hidden]{display:none!important}

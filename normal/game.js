@@ -146,7 +146,7 @@ function draw(g) {
   for (const [k, n, o] of [['a', v.la, v.oa], ['b', v.lb, v.ob]]) {
     const el = $('s' + k); el.style.opacity = o; el.querySelector('.n').textContent = n; el.querySelector('.left').setAttribute('aria-label', '残りの壁 ' + n + '枚');
   }
-  $('msg').textContent = v.msg; $('more').hidden = !v.over; $('board').style.cursor = v.cur;
+  $('msg').textContent = v.msg; $('end').hidden = !v.over; $('board').style.cursor = v.cur;
 }
 // 縦長の画面は文字を上下に、横長の画面は左右に置き、残りを盤に使う
 function fit() {
@@ -161,4 +161,7 @@ game.setBox(B);
 B.addEventListener('pointermove', on.move); B.addEventListener('pointerdown', on.down); B.addEventListener('pointerleave', on.leave);
 B.addEventListener('click', on.click); B.addEventListener('keydown', on.key);
 $('reset').addEventListener('click', on.again); $('more').addEventListener('click', on.again);
+const R = $('rule');
+$('help').addEventListener('click', () => R.showModal());
+R.addEventListener('click', (e) => { if (e.target === R) R.close(); });
 addEventListener('resize', fit); fit(); draw(game);
