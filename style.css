@@ -27,9 +27,9 @@ button{border:0;font:inherit;color:inherit;cursor:pointer}
 #more{pointer-events:auto;min-height:52px;padding:0 22px;border-radius:14px;background:#c4121f;color:#fff;font-size:17px}
 /* 盤は画像の中の高さ275〜592にある */
 .wide .side{left:auto;right:calc(100% - var(--x) - 2px);gap:9px}
-.wide #sb{top:calc(var(--y) + 276px)}.wide #sa{top:calc(var(--y) + 566px);bottom:auto}
+.wide #sb{top:calc(var(--y) + 276px);right:calc(100% - var(--x) - 38px)}.wide #sa{top:calc(var(--y) + 566px);bottom:auto}
 .wide .side b{font-size:20px}.wide .left{font-size:15px;gap:5px}.wide .left i{width:4px;height:15px}.wide .n{margin-top:-2px}
-.wide #reset{left:calc(var(--x) + 382px);right:auto;top:calc(var(--y) + 272px);width:32px;height:32px;padding:7px}.wide #reset svg{display:block;width:18px;height:18px}
+.wide #reset{left:calc(var(--x) + 350px);right:auto;top:calc(var(--y) + 272px);width:32px;height:32px;padding:7px}.wide #reset svg{display:block;width:18px;height:18px}
 .wide #info{left:calc(var(--x) + 394px);right:auto;bottom:auto;top:calc(var(--y) + 592px);transform:translateY(-100%);align-items:flex-start;gap:7px;font-size:12px;white-space:nowrap}
 .wide #more{min-height:30px;padding:0 13px;border-radius:8px;font-size:12px}
 [hidden]{display:none!important}

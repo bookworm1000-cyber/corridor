@@ -151,7 +151,7 @@ function draw(g) {
 // 縦長の画面は文字を上下に、横長の画面は左右に置き、残りを盤に使う
 function fit() {
   const W = document.documentElement.clientWidth, H = document.documentElement.clientHeight, wide = W > H * 1.05;
-  const k = wide ? Math.min(W / 640, H / 392) : Math.min(W / 390, H / 600), s = $('stage'), w = wide ? W / k : 390;
+  const k = wide ? Math.min(W / 640, H / 480) : Math.min(W / 390, H / 600), s = $('stage'), w = wide ? W / k : 390;
   s.classList.toggle('wide', wide); s.style.width = w + 'px'; s.style.height = H / k + 'px';
   s.style.transform = 'translateX(' + (W - w * k) / 2 + 'px) scale(' + k + ')';
   s.style.setProperty('--x', (w - 390) / 2 + 'px'); s.style.setProperty('--y', H / k / 2 - (wide ? 438 : 422) + 'px');
