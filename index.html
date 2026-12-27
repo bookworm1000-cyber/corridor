@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="檜の盤で遊ぶコリドール。壁で道をふさぎながら、先に向こう側へ着いた方の勝ちです。">
+<meta name="theme-color" content="#f7f1e6">
+<title>コリドール</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23e8c592'/%3E%3Crect x='6' y='13' width='20' height='6' rx='1' fill='%23c4121f'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@700&amp;display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage">
+<div id="board" class="board" tabindex="0" role="application" aria-label="コリドールの盤。矢印キーで壁の場所、スペースで向き、エンターで置く。シフトと矢印キーで駒の行き先を選ぶ">
+<img src="img/board.webp" alt="" draggable="false" width="390" height="844">
+<div id="dots"></div><div id="walls"></div><div id="stocks"></div><div id="ghost"></div><div id="pawns"></div>
+</div>
+<div class="side" id="sb" style="color:#1d46c8"><b>青</b><span class="left" role="img"><i></i><span class="n"></span></span></div>
+<button type="button" id="reset" class="again" aria-label="最初から" title="最初から"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9"></path><path d="M4 3.5v4.6h4.6"></path></svg></button>
+<div class="side" id="sa" style="color:#c4121f"><b>赤</b><span class="left" role="img"><i></i><span class="n"></span></span></div>
+<div id="info"><div id="msg" aria-live="polite"></div><button type="button" id="more" hidden>もう一度</button></div>
+</main>
+<script src="game.js"></script>
+</body>
+</html>
