@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f7f1e6">
+<meta name="description" content="駒の後ろから見て遊ぶコリドール。壁の向こうは見えません。先に向こう側へ着いた方の勝ちです。">
+<title>コリドール＋ ラビリンス</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23e8c592'/%3E%3Crect x='6' y='13' width='20' height='6' rx='1' fill='%23c4121f'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@700&amp;display=swap">
+<link rel="stylesheet" href="style.css?v=8c658cdb">
+</head>
+<body>
+<canvas id="view" aria-label="駒の後ろから見た盤"></canvas>
+<div class="side" id="sb"><b>青</b><i></i><span></span></div>
+<div class="side" id="sa"><b>赤</b><i></i><span></span></div>
+<nav><button type="button" id="help" aria-label="ルール" title="ルール"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 8.5a4.5 4.5 0 1 1 6.6 4c-1.4.8-2.1 1.5-2.1 3"/><path d="M12 20v.01"/></svg></button><a id="home" href="../" aria-label="メニューに戻る" title="メニューに戻る"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11.5L12 4l8.5 7.5"/><path d="M6 10v9.5h12V10"/></svg></a><button type="button" id="reset" aria-label="最初から" title="最初から"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 3.5v4.6h4.6"/></svg></button></nav>
+<div id="shade" hidden></div>
+<div id="map"><svg viewBox="-1 -1 92 92" role="img" aria-label="見たものの地図。壁を置く所を選べます"></svg></div>
+<div id="msg" aria-live="polite"></div>
+<div id="pad">
+<button type="button" id="tl" aria-label="左を向く" title="左を向く"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 19v-5a5 5 0 0 0-5-5H4.5M9.5 4L4.5 9l5 5"/></svg></button>
+<button type="button" id="go" aria-label="前へ進む" title="前へ進む"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V5M5.5 11L12 4.5 18.5 11"/></svg></button>
+<button type="button" id="tr" aria-label="右を向く" title="右を向く"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19v-5a5 5 0 0 1 5-5h9.500M14.500 4l5 5-5 5"/></svg></button>
+<button type="button" id="bk" aria-label="後ろへ下がる" title="後ろへ下がる"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15M5.5 13L12 19.5 18.5 13"/></svg></button>
+</div>
+<div id="end" hidden><p></p><h2>CPUの強さ</h2><div class="lv"><button type="button" value="0">簡単</button><button type="button" value="1">普通</button><button type="button" value="2">難しい</button></div><a href="../">メニュー</a></div>
+<dialog id="rule" aria-labelledby="rt">
+<h2 id="rt">ルール</h2>
+<div class="tx" tabindex="0">
+<p>先に向こう側の列へ着いた方の勝ちです。あなたは赤で、赤い線の壁を目指します。</p>
+<p>自分の番には、駒を1マス動かすか、壁を1枚置きます。壁は1人10枚です。</p>
+<h3>見る</h3>
+<p>壁の向こうにいる相手は見えません。向いている側の壁と相手だけが分かります。</p>
+<p>動くか壁を置く前に、左か右へ90度だけ向きを変えられます。1番に1回だけです。相手も同じです。</p>
+<h3>動く</h3>
+<p>赤いマスを押すと進みます。上下の矢印は、今向いている方へ進むか、向きを変えずに下がります。相手が隣にいるときは飛び越せます。</p>
+<p>キーボードでは、←と→で向きを変え、↑で進み、↓で下がります。</p>
+<h3>壁</h3>
+<p>地図の溝を選ぶと、どこにでも置けます。スマホでは地図を押して広げ、同じ所を2回押すと置けます。</p>
+<p>もう壁がある所や、どちらかの道を完全にふさぐ所に置くと、はじかれて番が終わります。</p>
+<h3>地図</h3>
+<p>出るのは、自分の場所と自分が置いた壁だけです。相手の壁と相手の場所は、自分で見て覚えます。</p>
+</div>
+<form method="dialog"><button>閉じる</button></form>
+</dialog>
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
+<script src="engine.js?v=4a71c4b1"></script><script type="module" src="game.js?v=e506f0fd"></script>
+</body>
+</html>
