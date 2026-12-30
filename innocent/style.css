@@ -13,7 +13,7 @@ body{position:fixed;inset:0}
 .board:focus-visible img{outline:3px solid #2b1d12;outline-offset:-6px}
 .board img,.board div{position:absolute;pointer-events:none}
 .board img{left:0;top:0}
-#dots div{border-radius:50%;background:#d3141c;z-index:3}
+#dots div{border-radius:50%;background:var(--c,#d3141c);z-index:3}
 #walls div,#stocks div,#ghost div{background-image:url(../normal/img/walls.webp?v=3cb3af1d);background-size:780px 378px}
 #pawns div{background-image:url(../normal/img/pawns.webp?v=15923f76);background-size:780px 426px}
 .side{position:absolute;left:24px;display:flex;align-items:center;gap:16px;pointer-events:none;transition:opacity .25s}

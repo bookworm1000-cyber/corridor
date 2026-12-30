@@ -8,7 +8,7 @@
 <title>コリドール＋</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23e8c592'/%3E%3Crect x='6' y='13' width='20' height='6' rx='1' fill='%23c4121f'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@900&amp;display=swap">
-<link rel="stylesheet" href="style.css?v=693f1eae">
+<link rel="stylesheet" href="style.css?v=9934deb0">
 </head>
 <body>
 <div id="deco" aria-hidden="true">
@@ -28,21 +28,29 @@
 <div id="pick">
 <button type="button" id="play" aria-expanded="false" aria-controls="modes">遊ぶ</button>
 <nav id="modes" aria-label="遊び方" hidden>
-<a href="normal/" class="a">普通</a>
-<a href="cards/" class="b">カードあり</a>
+<button type="button" class="a" data-to="normal/">普通</button>
+<button type="button" class="b" data-to="cards/">カードあり</button>
 <a href="innocent/" class="c">イノセント</a>
 <a href="labyrinth/" class="d">ラビリンス</a>
+</nav>
+<nav id="num" aria-label="人数" hidden>
+<a href="normal/">1人で</a>
+<a href="normal/?2">2人で</a>
 </nav>
 </div>
 </main>
 <script src="se.js?v=3a1f5e55"></script>
 <script>
-const play = document.getElementById('play'), modes = document.getElementById('modes');
-function show(on) { play.hidden = on; modes.hidden = !on; play.setAttribute('aria-expanded', on); (on ? modes.querySelector('a') : play).focus({ preventScroll: true }); }
-play.addEventListener('click', () => show(true));
-// 何もない所を押すか、Escで「遊ぶ」に戻る
-document.addEventListener('click', (e) => { if (!modes.hidden && !e.target.closest('#pick')) show(false); });
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !modes.hidden) show(false); });
+const [play, modes, num] = ['play', 'modes', 'num'].map((id) => document.getElementById(id)), steps = [play, modes, num];
+let at = 0;
+function show(n) { at = n; steps.forEach((el, i) => { el.hidden = i !== n; }); play.setAttribute('aria-expanded', n > 0); (n ? steps[n].firstElementChild : play).focus({ preventScroll: true }); }
+play.addEventListener('click', () => show(1));
+modes.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => {
+  num.className = b.className; num.setAttribute('aria-label', b.textContent + 'を遊ぶ人数'); [...num.children].forEach((a, i) => { a.href = b.dataset.to + (i ? '?2' : ''); }); show(2);
+}));
+// 何もない所を押すか、Escで1つ前に戻る
+document.addEventListener('click', (e) => { if (at && !e.target.closest('#pick')) show(at - 1); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && at) show(at - 1); });
 </script>
 </body>
 </html>

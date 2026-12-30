@@ -10,6 +10,8 @@ const CARD = {
 // 札の色と、丸の中の絵の色
 const TINT = { 3: ['#ffb400', '#b87200'], 4: ['#8a4bd0', '#6a2fb0'], 5: ['#ec1c24', '#cf1019'], 6: ['#ff7a1a', '#d95700'], 7: ['#e83e8c', '#c81f6e'], 8: ['#1fae4b', '#0f8536'], 10: ['#1a86f0', '#0c62c0'] };
 const RED = { top: '#df1c20', front: '#b20607', side: '#c40d10', edge: '#f2494c' }, BLUE = { top: '#176cd6', front: '#0350a0', side: '#0a5cba', edge: '#4a93ea' }, DARK = { top: '#6d452b', front: '#432615', side: '#55331e', edge: '#8c5f40' };
+// ?2 を付けて開くと、青も人が動かす
+const TWO = new URLSearchParams(location.search).has('2');
 let s, all, act, at, tap, used, rnd, timer, touch = false;
 
 const size = () => [s.r - s.l + 1, s.b - s.t + 1];
@@ -57,7 +59,7 @@ function stock(i) {
   return [...ids.filter((k) => !hit(k)), ...ids.filter(hit)].slice(0, n).map((k) => block('s' + i + k, k + off, i ? -0.375 - (hit(k) ? 0.43 : 0) : h + 0.375 + (hit(k) ? 0.43 : 0), 0.19, 1.95, 0.08, 0.32, i ? BLUE : RED, i ? 5 : 190));
 }
 
-const mine = () => s.win === -1 && s.side === 0;
+const mine = () => s.win === -1 && (TWO || s.side === 0);
 const options = () => (mine() ? all.filter((a) => (act ? a.k === act : a.k < 2)) : []);
 function aim(e) {
   const [x, y] = plane(e), [w, h] = size(), opt = options();
@@ -72,7 +74,7 @@ function aim(e) {
   if (act) return go || null;
   const cl = (v, m) => Math.max(1, Math.min(m - 1, v)), gx = cl(Math.round(x), w), gy = cl(Math.round(y), h), dx = Math.abs(x - gx), dy = Math.abs(y - gy);
   if (go && Math.min(dx, dy) > 0.2) return go;
-  if (!s.stock[0] || Math.min(dx, dy) > 0.5) return null;
+  if (!s.stock[s.side] || Math.min(dx, dy) > 0.5) return null;
   // 溝が交わる所では、今の向きを保ってちらつきを防ぐ
   const v = Math.abs(dx - dy) < 0.06 && at && at.k === 1 ? at.v : +(dx < dy), k = { k: 1, v, q: RIM.P(s.l + gx - 1, s.t + gy - 1) };
   return opt.find((a) => a.k === 1 && a.v === v && a.q === k.q) || { ...k, no: true };
@@ -88,11 +90,11 @@ function view() {
   for (const i of [1, 0]) I.push(pawnItem(i), ...stock(i));
   for (const a of opt) if ([0, 5, 6, 10].includes(a.k)) {
     const [x, y] = cell(a.q), c = proj(x + 0.5, y + 0.5, 0.09), k = a === at ? 1.7 : 1, rx = (proj(x + 0.65, y + 0.5, 0.09)[0] - c[0]) * k, ry = (proj(x + 0.5, y + 0.65, 0.09)[1] - c[1]) * k;
-    I.push({ id: 'd' + a.q, html: '<ellipse cx="' + rx + '" cy="' + ry + '" rx="' + rx + '" ry="' + ry + '" fill="' + (act === 10 ? '#1d46c8' : '#d3141c') + '"/>', x: c[0] - rx, y: c[1] - ry, w: 2 * rx, h: 2 * ry, z: 3, op: 1, cls: '' });
+    I.push({ id: 'd' + a.q, html: '<ellipse cx="' + rx + '" cy="' + ry + '" rx="' + rx + '" ry="' + ry + '" fill="' + ((act === 10) !== (s.side === 1) ? '#1d46c8' : '#d3141c') + '"/>', x: c[0] - rx, y: c[1] - ry, w: 2 * rx, h: 2 * ry, z: 3, op: 1, cls: '' });
   }
-  if (act === 3) for (const a of opt) { const r = [[0, -1, w, 0], [w, 0, w + 1, h], [0, h, w, h + 1], [-1, 0, 0, h]][a.q]; I.push(flat('e' + a.q, ...r, '#d3141c', 195, a === at ? 0.62 : 0.2)); }
+  if (act === 3) for (const a of opt) { const r = [[0, -1, w, 0], [w, 0, w + 1, h], [0, h, w, h + 1], [-1, 0, 0, h]][a.q]; I.push(flat('e' + a.q, ...r, s.side ? '#1d46c8' : '#d3141c', 195, a === at ? 0.62 : 0.2)); }
   if (at) {
-    if (at.k === 1 || at.k === 8) I.push(wallItem('ghost', at, at.no ? { top: '#9a938b', front: '#77716a', side: '#857e77', edge: '#b5aea6' } : at.k === 8 && s.walls.find((a) => a.q === at.q).own ? BLUE : RED, at.no ? 0.5 : 0.72, '', cell(at.q)[1] * 10 + 19));
+    if (at.k === 1 || at.k === 8) I.push(wallItem('ghost', at, at.no ? { top: '#9a938b', front: '#77716a', side: '#857e77', edge: '#b5aea6' } : at.k === 8 && s.walls.find((a) => a.q === at.q).own || (at.k === 1 && s.side) ? BLUE : RED, at.no ? 0.5 : 0.72, '', cell(at.q)[1] * 10 + 19));
     if (at.k === 4) { const [x, y] = cell(at.q); I.push(block('ghost', x + 0.5, y + 0.5, 0.86, 0.86, 0.08, 0.34, DARK, y * 10 + 15, 0.62)); }
   }
   return I;
@@ -119,23 +121,26 @@ function draw() {
   $('end').hidden = !over; if (over) say(s.win === 2 ? '引き分け' : s.win ? '青の勝ち' : '赤の勝ち');
 }
 const canDraw = () => mine() && all.some((a) => a.k === 2);
-const say = (t) => { $('msg').textContent = t || ''; };
+const say = (t) => { const w = !t && TWO && s.win === -1; $('msg').textContent = w ? (s.side ? '青の番' : '赤の番') : t || ''; $('msg').style.color = w ? (s.side ? '#1d46c8' : '#c4121f') : ''; };
 function face(k, tag = 'div') {
   const b = document.createElement(tag); b.className = 'card'; b.style.setProperty('--q', TINT[k][0]); b.style.setProperty('--k', TINT[k][1]);
   b.innerHTML = '<span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + ICON[k] + '"/></svg></span>'; b.setAttribute('aria-label', CARD[k].join('。')); return b;
 }
-const tell = (k) => { $('msg').innerHTML = '<b>' + CARD[k][0] + '</b> ' + CARD[k][1]; };
+const tell = (k) => { $('msg').style.color = ''; $('msg').innerHTML = '<b>' + CARD[k][0] + '</b> ' + CARD[k][1]; };
 function hands() {
-  $('cpu').replaceChildren(...s.hands[1].map((k) => { const b = face(k); b.onpointerenter = () => s.win === -1 && tell(k); b.onpointerleave = idle; return b; }));
-  $('me').dataset.n = s.hands[0].length; let on = false;
-  $('me').replaceChildren(...s.hands[0].map((k) => {
-    const b = face(k, 'button'), can = mine() && all.some((a) => a.k === k); b.type = 'button'; b.classList.toggle('can', can);
-    if (act === k && !on) { b.classList.add('on'); on = true; } b.setAttribute('aria-pressed', act === k);
+  if (TWO) hand(1, $('cpu')); else $('cpu').replaceChildren(...s.hands[1].map((k) => { const b = face(k); b.onpointerenter = () => s.win === -1 && tell(k); b.onpointerleave = idle; return b; }));
+  hand(0, $('me'));
+  const u = used && face(used[0]); if (u) { u.style.outline = '2.5px solid ' + (used[1] ? '#1d46c8' : '#c4121f'); $('used').replaceChildren(u); } else $('used').replaceChildren();
+}
+function hand(i, box) {
+  const turn = mine() && s.side === i; box.dataset.n = s.hands[i].length; let on = false;
+  box.replaceChildren(...s.hands[i].map((k) => {
+    const b = face(k, 'button'), can = turn && all.some((a) => a.k === k); b.type = 'button'; b.classList.toggle('can', can);
+    if (turn && act === k && !on) { b.classList.add('on'); on = true; } b.setAttribute('aria-pressed', turn && act === k);
     b.onpointerenter = () => s.win === -1 && tell(k); b.onpointerleave = idle;
-    b.onclick = () => { if (!mine()) return; if (!can) return say('今は使えない'); act = act === k ? 0 : k; at = null; tap = false; hands(); idle(); draw(); };
+    b.onclick = () => { if (!turn) return; if (!can) return say('今は使えない'); act = act === k ? 0 : k; at = null; tap = false; hands(); idle(); draw(); };
     return b;
   }));
-  const u = used && face(used[0]); if (u) { u.style.outline = '2.5px solid ' + (used[1] ? '#1d46c8' : '#c4121f'); $('used').replaceChildren(u); } else $('used').replaceChildren();
 }
 function idle() { if (s.win === -1) act ? tell(act) : say(''); }
 
@@ -143,12 +148,12 @@ function commit(a) {
   const i = s.side; RIM.play(s, a); if (a.k === 1) s.walls[s.walls.length - 1].own = i; if (CARD[a.k]) used = [a.k, i]; turn();
   if (!window.se) return;
   if (a.k !== 9) se(['move', 'wall', 'draw'][a.k] || 'use', a.k === 1 ? 0.15 : 0);
-  if (s.win === 0 || s.win === 1) se(s.win ? 'lose' : 'win', 0.3);
+  if (s.win === 0 || s.win === 1) se(s.win && !TWO ? 'lose' : 'win', 0.3);
 }
 function turn() {
   clearTimeout(timer); act = 0; at = null; tap = false; all = RIM.legal(s); say(''); hands(); draw();
   if (s.win !== -1) return;
-  if (s.side === 1) timer = setTimeout(reply, 700);
+  if (s.side === 1 && !TWO) timer = setTimeout(reply, 700);
   else if (all[0].k === 9) { say('動ける手がないのでパス'); timer = setTimeout(() => commit(all[0]), 1200); }
 }
 function reply() { if (s.side === 1 && s.win === -1) commit(RIM.cpu(s, rnd)); }
@@ -165,7 +170,7 @@ B.addEventListener('click', (e) => {
   if (touch && [1, 3, 4, 7, 8].includes(a.k) && !(tap && same(a, at))) { at = a; tap = true; say('もう一度押すと決まる'); draw(); return; }
   commit(a);
 });
-$('pile').addEventListener('click', () => { if (canDraw()) commit(all.find((k) => k.k === 2)); else if (mine()) say(s.hands[0].length >= 5 ? '手札は5枚まで' : '続けて引けない'); });
+$('pile').addEventListener('click', () => { if (canDraw()) commit(all.find((k) => k.k === 2)); else if (mine()) say(s.hands[s.side].length >= 5 ? '手札は5枚まで' : '続けて引けない'); });
 $('reset').addEventListener('click', fresh); $('more').addEventListener('click', fresh);
 addEventListener('keydown', (e) => { if (e.key === 'Escape' && act) { act = 0; at = null; hands(); idle(); draw(); } });
 
@@ -178,5 +183,6 @@ const R = $('rule');
 $('help').addEventListener('click', () => R.showModal());
 R.addEventListener('click', (e) => { if (e.target === R) R.close(); });
 $('cards').append(...Object.keys(CARD).map((k, i) => { const li = document.createElement('li'), d = document.createElement('div'); d.innerHTML = '<b>' + CARD[k][0] + '</b><small>' + RIM.rule.counts[k - 3] + '枚</small><br>' + CARD[k][1]; li.append(face(+k), d); return li; }));
+if (TWO) { $('stage').classList.add('two'); const p = $('rule').querySelector('p'); p.textContent = p.textContent.replace('あなたは赤です。', '赤が先に動きます。'); }
 addEventListener('resize', fit); fit(); fresh();
 addEventListener('load', () => Object.keys(GEO.board).forEach((n) => { new Image().src = 'img/b' + n + '.webp?v=82170227'; }));
